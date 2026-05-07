@@ -1,0 +1,117 @@
+### 1. Lister tous les auteurs
+GET http://localhost:3001/auteurs
+
+### 2. Obtenir un auteur par ID
+GET http://localhost:3001/auteurs/1
+
+### 3. Obtenir un auteur inexistant (404)
+GET http://localhost:3001/auteurs/999
+
+### 4. Créer un auteur
+POST http://localhost:3001/auteurs
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "nom": "J.K. Rowling",
+  "nationalite": "Britannique",
+  "naissance": 1965
+}
+
+### 5. Créer un auteur sans nom (400)
+POST http://localhost:3001/auteurs
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "nationalite": "Française"
+}
+
+### 6. Lister tous les livres avec pagination
+GET http://localhost:3001/livres?page=1&limit=2
+
+### 7. Lister tous les livres page 2
+GET http://localhost:3001/livres?page=2&limit=2
+
+### 8. Obtenir un livre par ID
+GET http://localhost:3001/livres/1
+
+### 9. Obtenir un livre inexistant (404)
+GET http://localhost:3001/livres/999
+
+### 10. Créer un livre (sans clé API - doit retourner 401)
+POST http://localhost:3001/livres
+Content-Type: application/json
+
+{
+  "titre": "Harry Potter à l'école des sorciers",
+  "auteurId": 4,
+  "annee": 1997,
+  "disponible": true
+}
+
+### 11. Créer un livre (avec clé API valide)
+POST http://localhost:3001/livres
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "titre": "Harry Potter à l'école des sorciers",
+  "auteurId": 4,
+  "annee": 1997,
+  "disponible": true
+}
+
+### 12. Créer un livre avec auteur inexistant (409)
+POST http://localhost:3001/livres
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "titre": "Livre sans auteur",
+  "auteurId": 999,
+  "annee": 2024
+}
+
+### 13. Créer un livre sans titre (400)
+POST http://localhost:3001/livres
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "auteurId": 1,
+  "annee": 2024
+}
+
+### 14. Modifier un livre
+PUT http://localhost:3001/livres/1
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "titre": "Le Petit Prince (Édition Spéciale)",
+  "disponible": false
+}
+
+### 15. Modifier un livre inexistant (404)
+PUT http://localhost:3001/livres/999
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "titre": "Inexistant"
+}
+
+### 16. Supprimer un livre
+DELETE http://localhost:3001/livres/2
+X-Api-Key: monSecretDev123
+
+### 17. Supprimer un livre inexistant (404)
+DELETE http://localhost:3001/livres/999
+X-Api-Key: monSecretDev123
+
+### 18. Lister les livres d'un auteur spécifique
+GET http://localhost:3001/auteurs/1/livres
+
+### 19. Route inexistante (404)
+GET http://localhost:3001/test

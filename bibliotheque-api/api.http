@@ -1,0 +1,62 @@
+### 1. Lister tous les livres
+GET http://localhost:3000/livres
+
+### 2. Obtenir le livre 1
+GET http://localhost:3000/livres/1
+
+### 3. Ajouter un livre (sans clé - doit retourner 401)
+POST http://localhost:3000/livres
+Content-Type: application/json
+
+{
+  "titre": "Les Misérables",
+  "auteur": "Victor Hugo",
+  "annee": 1862
+}
+
+### 4. Ajouter un livre (avec clé - doit retourner 201)
+POST http://localhost:3000/livres
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "titre": "Les Misérables",
+  "auteur": "Victor Hugo",
+  "annee": 1862
+}
+
+### 5. Ajouter un livre sans titre (doit retourner 400)
+POST http://localhost:3000/livres
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "auteur": "Test",
+  "annee": 2024
+}
+
+### 6. Modifier le livre 1 (avec clé)
+PUT http://localhost:3000/livres/1
+Content-Type: application/json
+X-Api-Key: monSecretDev123
+
+{
+  "titre": "Le Petit Prince",
+  "auteur": "Antoine de Saint-Exupéry",
+  "annee": 1943,
+  "disponible": false
+}
+
+### 7. Supprimer le livre 2 (avec clé)
+DELETE http://localhost:3000/livres/2
+X-Api-Key: monSecretDev123
+
+### 8. Livre introuvable (doit retourner 404)
+GET http://localhost:3000/livres/999
+
+### 9. POST avec clé invalide (doit retourner 401)
+POST http://localhost:3000/livres
+Content-Type: application/json
+X-Api-Key: mauvaiseCle
+
+{"titre": "Test", "auteur": "Test"}
